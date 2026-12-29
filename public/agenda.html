@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Agenda do dia · Barbearia Navalha</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <b>Barbearia Navalha</b>
+      <a href="index.html">Agendar</a>
+      <a href="agenda.html" class="atual">Agenda do dia</a>
+      <a href="painel.html">Painel</a>
+      <button id="sair">Sair</button>
+    </nav>
+    <main>
+      <h1>Agenda do dia</h1>
+      <div class="linha">
+        <label>Data<input id="data" type="date" /></label>
+        <label>Buscar cliente<input id="busca" type="search" autocomplete="off" /></label>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Cliente</th>
+            <th>Telefone</th>
+            <th>Serviço</th>
+            <th>Preço</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="linhas"></tbody>
+      </table>
+      <p id="vazio" role="status"></p>
+    </main>
+    <script type="module" src="agenda.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Entrar · Barbearia Navalha</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <b>Barbearia Navalha</b>
+      <a href="index.html">Agendar</a>
+    </nav>
+    <main class="estreita">
+      <h1>Área do barbeiro</h1>
+      <form id="formulario">
+        <label class="largo">Login<input id="login" autocomplete="username" /></label>
+        <label class="largo">
+          Senha<input id="senha" type="password" autocomplete="current-password" />
+        </label>
+        <p id="mensagem" class="aviso largo" role="alert"></p>
+        <button class="largo">Entrar</button>
+      </form>
+    </main>
+    <script type="module" src="entrar.js"></script>
+  </body>
+</html>

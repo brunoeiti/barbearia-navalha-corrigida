@@ -1,0 +1,6 @@
+node_modules/
+dados-locais*/
+copias/
+test-results/
+playwright-report/
+.env*

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Painel · Barbearia Navalha</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <b>Barbearia Navalha</b>
+      <a href="index.html">Agendar</a>
+      <a href="agenda.html">Agenda do dia</a>
+      <a href="painel.html" class="atual">Painel</a>
+      <button id="sair">Sair</button>
+    </nav>
+    <main>
+      <h1>Painel de resultados</h1>
+      <form id="filtro">
+        <label>De<input id="de" type="date" required /></label>
+        <label>Até<input id="ate" type="date" required /></label>
+        <button class="largo">Atualizar</button>
+      </form>
+      <p id="erro" class="aviso" role="alert"></p>
+      <section id="resultado" aria-live="polite" hidden>
+        <dl class="cartoes">
+          <div><dt>Realizado</dt><dd data-testid="realizado"></dd></div>
+          <div><dt>Previsto</dt><dd data-testid="previsto"></dd></div>
+          <div><dt>Cancelamentos</dt><dd data-testid="cancelamentos"></dd></div>
+        </dl>
+        <h2>Serviços mais marcados</h2>
+        <ul id="servicos"></ul>
+        <p id="vazio"></p>
+      </section>
+    </main>
+    <script type="module" src="painel.js"></script>
+  </body>
+</html>

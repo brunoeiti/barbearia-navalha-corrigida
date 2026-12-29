@@ -1,0 +1,215 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  font: 18px/1.5 'Segoe UI', sans-serif;
+  background: #f5f2fb;
+  color: #251b3d;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 14px 24px;
+  background: #4b2a99;
+  color: #fff;
+}
+nav b {
+  margin-right: auto;
+  font-size: 22px;
+}
+nav a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+nav a.atual,
+nav button {
+  background: #fff;
+  color: #4b2a99;
+}
+nav button {
+  padding: 6px 16px;
+}
+main {
+  display: grid;
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+main.estreita {
+  max-width: 480px;
+}
+form,
+form > fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+form,
+.texto {
+  padding: 24px;
+  border: 1px solid #d9d0ec;
+  border-radius: 14px;
+  background: #fff;
+}
+form > fieldset {
+  grid-column: 1 / -1;
+}
+.texto {
+  display: grid;
+  gap: 10px;
+  background: #ebe3fb;
+}
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+fieldset:disabled {
+  opacity: 0.45;
+}
+.largo {
+  grid-column: 1 / -1;
+}
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.texto .linha input {
+  flex: 1 1 280px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #7a6ca3;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+#horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+#horarios label {
+  position: relative;
+  display: block;
+  padding: 8px 0;
+  border: 1px solid #7a6ca3;
+  border-radius: 8px;
+  font-weight: 400;
+  text-align: center;
+}
+#horarios input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+#horarios label:has(:checked) {
+  background: #6b3fc4;
+  color: #fff;
+}
+#horarios label:has(:focus-visible),
+:focus-visible {
+  outline: 3px solid #c2410c;
+  outline-offset: 2px;
+}
+button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #6b3fc4;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.aviso {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f5f2fb;
+  font-weight: 600;
+}
+.aviso:empty {
+  display: none;
+}
+.aviso.erro {
+  background: #fde7e5;
+  color: #a11d15;
+}
+.aviso.certo {
+  background: #dff5e8;
+  color: #12623a;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e6dff4;
+  text-align: left;
+}
+th {
+  background: #ebe3fb;
+}
+td button {
+  margin: 2px 6px 2px 0;
+  padding: 2px 8px;
+  border: 1px solid #a11d15;
+  border-radius: 6px;
+  background: #fff;
+  color: #a11d15;
+  font-size: 14px;
+}
+.apagada {
+  color: #6d6484;
+}
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.cartoes div {
+  padding: 18px 20px;
+  border: 1px solid #d9d0ec;
+  border-radius: 14px;
+  background: #fff;
+}
+.cartoes dd {
+  margin: 0;
+  color: #4b2a99;
+  font-size: 30px;
+  font-weight: 700;
+}
+#resultado h2 {
+  margin: 24px 0 12px;
+}
+#servicos {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+#servicos span {
+  display: block;
+  height: 16px;
+  border-radius: 8px;
+  background: #6b3fc4;
+}

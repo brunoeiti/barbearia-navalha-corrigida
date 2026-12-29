@@ -1,0 +1,29 @@
+{
+  "name": "barbearia-navalha",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "exemplo": "node server.js --exemplo",
+    "exemplo:resposta-perdida": "node server.js --exemplo --resposta-perdida",
+    "test": "node --test \"test/*.test.js\"",
+    "test:ci": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "test:ui": "playwright test",
+    "restaurar-dados": "node dados/restaurar.js",
+    "limpar-dados": "node dados/limpar.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "pg": "^8.23.1"
+  }
+}

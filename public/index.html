@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Agendar · Barbearia Navalha</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <b>Barbearia Navalha</b>
+      <a href="index.html" class="atual">Agendar</a>
+      <a href="agenda.html">Área do barbeiro</a>
+    </nav>
+    <main>
+      <h1>Agendar horário</h1>
+
+      <section class="texto">
+        <label for="texto">Descreva o que você quer</label>
+        <div class="linha">
+          <input id="texto" maxlength="300" placeholder="corte sexta depois das 15h" />
+          <button id="preencher" type="button">Preencher</button>
+        </div>
+        <small>
+          Não escreva nome, telefone nem e-mail aqui. O texto é processado por um serviço externo.
+        </small>
+        <p id="recado" class="aviso" role="status"></p>
+      </section>
+
+      <form id="formulario">
+        <fieldset id="campos">
+          <label>Serviço<select id="servico"></select></label>
+          <label>Data<input id="data" type="date" required /></label>
+          <fieldset class="largo">
+            <legend>Horários livres</legend>
+            <div id="horarios"></div>
+          </fieldset>
+          <label>Nome<input id="nome" autocomplete="off" /></label>
+          <label>Telefone<input id="telefone" type="tel" autocomplete="off" /></label>
+          <p class="largo">
+            Usamos seu nome e telefone só para marcar o horário.
+            <a href="privacidade.html">Saiba mais</a>
+          </p>
+          <p id="mensagem" class="aviso largo" role="status"></p>
+          <button class="largo">Confirmar agendamento</button>
+        </fieldset>
+      </form>
+    </main>
+    <script type="module" src="agendar.js"></script>
+  </body>
+</html>
