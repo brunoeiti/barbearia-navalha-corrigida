@@ -31,11 +31,11 @@ export async function criarApp({
 
   rotasDeAgendamento(app, contexto);
   rotasDeAcesso(app, contexto);
-  rotasDoPainel(app, contexto);
 
   app.register(async (privado) => {
     privado.addHook('onRequest', exigirLogin(banco));
     rotasDaAgenda(privado, contexto);
+    rotasDoPainel(privado, contexto);
   });
 
   return app;
