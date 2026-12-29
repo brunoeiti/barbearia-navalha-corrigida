@@ -1,3 +1,4 @@
+import { buscarClientes } from './busca.js';
 import { $, buscarComLogin, enviar } from './comum.js';
 import { formatarDinheiro, formatarTelefone } from './formato.js';
 
@@ -14,22 +15,11 @@ async function carregar() {
 
 function desenhar() {
   const busca = $('#busca').value;
-  const lista = filtrar(agendamentos, busca);
+  const lista = buscarClientes(agendamentos, busca);
   $('#linhas').replaceChildren(...lista.map(criarLinha));
 
   const aviso = busca ? 'Nenhum cliente encontrado' : 'Nenhum agendamento neste dia';
   $('#vazio').textContent = lista.length === 0 ? aviso : '';
-}
-
-// Filtra por parte do nome ou do telefone
-function filtrar(lista, texto) {
-  const busca = texto.trim().toLowerCase();
-  const telefone = busca.replace(/[\s()-]/g, '');
-  return lista.filter(
-    (a) =>
-      a.cliente.toLowerCase().includes(busca) ||
-      (telefone !== '' && (a.telefone ?? '').includes(telefone)),
-  );
 }
 
 function criarLinha(a) {
