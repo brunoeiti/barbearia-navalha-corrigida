@@ -26,7 +26,7 @@ export function rotasDeAgendamento(app, contexto) {
       const inicio = paraHora(m);
       const fim = paraHora(m + servico.duracao_min);
       if (validarHorario({ data, inicio, duracao: servico.duracao_min, agora: relogio.agora() })) continue;
-      if (ocupados.some((o) => inicio <= o.fim && fim >= o.inicio)) continue;
+      if (ocupados.some((o) => inicio < o.fim && fim > o.inicio)) continue;
       livres.push(inicio);
     }
     return livres;
