@@ -39,7 +39,7 @@ function criarLinha(a) {
   if (a.status === 'marcado') {
     acoes.append(criarBotao('Cancelar', `/api/agendamentos/${a.id}/cancelar`));
   }
-  if (a.telefone.length > 0) {
+  if (a.telefone) {
     const pergunta = `Remover o nome e o telefone de ${a.cliente}? Não dá para desfazer.`;
     acoes.append(criarBotao('Remover dados', `/api/clientes/${a.cliente_id}/remover`, pergunta));
   }
