@@ -3,12 +3,12 @@ export function formatarDinheiro(centavos) {
   return `R$ ${reais},${String(centavos % 100).padStart(2, '0')}`;
 }
 
-// (11) 90000-0001 (RN34)
+// (11) 90000-0001 para celular e (11) 3000-0001 para telefone fixo (RN34)
 export function formatarTelefone(telefone) {
   if (!telefone) return '—';
   const ddd = telefone.slice(0, 2);
-  const inicio = telefone.slice(2, 7);
-  const fim = telefone.slice(7);
+  const inicio = telefone.slice(2, -4);
+  const fim = telefone.slice(-4);
   return `(${ddd}) ${inicio}-${fim}`;
 }
 
