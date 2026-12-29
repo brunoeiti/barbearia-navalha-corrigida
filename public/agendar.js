@@ -50,10 +50,11 @@ $('#preencher').onclick = async () => {
     const { ok, corpo } = await enviar('/api/interpretar', { texto: $('#texto').value });
     if (!ok) return avisar('#recado', corpo.erro, 'erro');
     await preencher(corpo);
-    $('#campos').disabled = false;
     avisar('#recado', 'Confira os campos e escolha um horário.', 'certo');
   } catch {
     avisar('#recado', 'Sem resposta. Use o formulário abaixo.', 'erro');
+  } finally {
+    $('#campos').disabled = false;
   }
 };
 
