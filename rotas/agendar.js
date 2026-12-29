@@ -46,10 +46,10 @@ export function rotasDeAgendamento(app, contexto) {
     const fim = paraHora(paraMinutos(inicio) + servico.duracao_min);
 
     try {
-      const clienteId = await salvarCliente(banco, cliente);
       const id = await banco.transacao(async (conexao) => {
         // Uma fila por dia: quem chega depois espera a vez
         await conexao.query("SELECT pg_advisory_xact_lock($1::date - DATE '2000-01-01')", [data]);
+        const clienteId = await salvarCliente(conexao, cliente);
         return salvarAgendamento(conexao, { clienteId, servico, data, inicio, fim });
       });
       req.anotar?.(`agendamento ${id} gravado`);
